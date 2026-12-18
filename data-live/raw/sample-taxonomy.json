@@ -1,0 +1,31 @@
+{
+  "categories": [
+    {
+      "name": "Plastic Packaging",
+      "description": "HDPE bottles, PET jars, LDPE pouches, plastic caps and closures and blow-moulded containers"
+    },
+    {
+      "name": "Corrugated Boxes",
+      "description": "3-ply corrugated boxes, 5-ply export cartons, die-cut mailer boxes and printed shipping cartons"
+    },
+    {
+      "name": "Labels & Printing",
+      "description": "self-adhesive labels, shrink sleeves, barcode labels and offset printed mono cartons"
+    }
+  ],
+  "industries": [
+    "Automotive",
+    "E-commerce",
+    "Engineering",
+    "FMCG",
+    "Food & Beverage",
+    "Footwear",
+    "Handicrafts",
+    "Pharmaceuticals"
+  ],
+  "certifications": [
+    "BIS",
+    "FSC",
+    "ISO 9001"
+  ]
+}

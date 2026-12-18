@@ -1,0 +1,30 @@
+{
+  "name": "b2b-matchmaker-v2",
+  "version": "1.0.0",
+  "description": "Buyer-seller matching and meeting scheduling with Claude + embeddings",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "data:sample": "node src/generate-sample-data.js",
+    "taxonomy": "node src/01-taxonomy.js",
+    "extract": "node src/02-extract.js",
+    "embed": "node src/03-embed.js",
+    "score": "node src/04-score.js",
+    "judge": "node src/05-judge.js",
+    "assign": "node src/06-assign.js",
+    "briefs": "node src/07-briefs.js",
+    "pipeline": "node src/run-pipeline.js",
+    "query": "node src/query.js",
+    "eval": "node src/eval-extraction.js",
+    "eval:matches": "node src/eval-matches.js",
+    "test": "node --test",
+    "serve": "node src/server.js"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "S-001",
+    "raw_text": "Shree Polymers Pvt Ltd, Vadodara. Manufacturer and supplier of HDPE bottles, plastic caps and closures and shrink sleeves. We serve Pharmaceuticals and Food & Beverage clients across West and North India. MOQ 18,100 pieces. Certified: ISO 9001, BIS and FSC. Premium quality products.",
+    "_answer_key": {
+      "company_name": "Shree Polymers Pvt Ltd",
+      "city": "Vadodara",
+      "region": "West",
+      "regions_served": [
+        "West",
+        "North"
+      ],
+      "categories_offered": [
+        "Plastic Packaging",
+        "Labels & Printing"
+      ],
+      "products_offered": [
+        "HDPE bottles",
+        "plastic caps and closures",
+        "shrink sleeves"
+      ],
+      "industries_served": [
+        "Pharmaceuticals",
+        "Food & Beverage"
+      ],
+      "min_order_qty": 18100,
+      "unit": "pieces",
+      "certifications": [
+        "ISO 9001",
+        "BIS",
+        "FSC"
+      ],
+      "price_band": "premium",
+      "summary": "Vadodara-based supplier of HDPE bottles, plastic caps and closures and shrink sleeves."
+    }
+  },
+  {
+    "id": "S-002",
+    "raw_text": "Royal Packaging LLP (Delhi) - hum 5-ply export cartons and printed shipping cartons banate hain. E-commerce, Handicrafts and Engineering companies ko supply karte hain, North India delivery. MOQ 2,200 pieces. ISO 9001 and FSC certified.",
+    "_answer_key": {
+      "company_name": "Royal Packaging LLP",
+      "city": "Delhi",
+      "region": "North",
+      "regions_served": [
+        "North"
+      ],
+      "categories_offered": [
+        "Corrugated Boxes"
+      ],
+      "products_offered": [
+        "5-ply export cartons",
+        "printed shipping cartons"
+      ],
+      "industries_served": [
+        "E-commerce",
+        "Handicrafts",
+        "Engineering"
+      ],
+      "min_order_qty": 2200,
+      "unit": "pieces",
+      "certifications": [
+        "ISO 9001",
+        "FSC"
+      ],
+      "price_band": "premium",
+      "summary": "Delhi-based supplier of 5-ply export cartons and printed shipping cartons."
+    }
+  },
+  {
+    "id": "S-003",
+    "raw_text": "Trident Printers & Co., Hyderabad. Manufacturer and supplier of self-adhesive labels and shrink sleeves. We serve E-commerce and Pharmaceuticals clients across South and North India. MOQ 32,200 pieces. Certified: FSC. Premium quality products.",
+    "_answer_key": {
+      "company_name": "Trident Printers & Co.",
+      "city": "Hyderabad",
+      "region": "South",
+      "regions_served": [
+        "South",
+        "North"
+      ],
+      "categories_offered": [
+        "Labels & Printing"
+      ],
+      "products_offered": [
+        "self-adhesive labels",
+        "shrink sleeves"
+      ],
+      "industries_served": [
+        "E-commerce",
+        "Pharmaceuticals"
+      ],
+      "min_order_qty": 32200,
+      "unit": "pieces",
+      "certifications": [
+        "FSC"
+      ],
+      "price_band": "premium",
+      "summary": "Hyderabad-based supplier of self-adhesive labels and shrink sleeves."
+    }
+  },
+  {
+    "id": "S-004",
+    "raw_text": "About us: Shree Polymers Enterprises is based in Surat and makes LDPE pouches and PET jars. Key industries: Pharmaceuticals, Automotive and Food & Beverage. Delivery: West India. Minimum order 9,400 pieces. Certifications - ISO 9001 and BIS.",
+    "_answer_key": {
+      "company_name": "Shree Polymers Enterprises",
+      "city": "Surat",
+      "region": "West",
+      "regions_served": [
+        "West"
+      ],
+      "categories_offered": [
+        "Plastic Packaging"
+      ],
+      "products_offered": [
+        "LDPE pouches",
+        "PET jars"
+      ],
+      "industries_served": [
+        "Pharmaceuticals",
+        "Automotive",
+        "Food & Beverage"
+      ],
+      "min_order_qty": 9400,
+      "unit": "pieces",
+      "certifications": [
+        "ISO 9001",
+        "BIS"
+      ],
+      "price_band": "budget",
+      "summary": "Surat-based supplier of LDPE pouches and PET jars."
+    }
+  },
+  {
+    "id": "S-005",
+    "raw_text": "About us: Sai Packaging Enterprises is based in Delhi and makes die-cut mailer boxes and 5-ply export cartons. Key industries: Engineering, Footwear and Handicrafts. Delivery: North India. Minimum order 9,600 pieces. Certifications - FSC and ISO 9001.",
+    "_answer_key": {
+      "company_name": "Sai Packaging Enterprises",
+      "city": "Delhi",
+      "region": "North",
+      "regions_served": [
+        "North"
+      ],
+      "categories_offered": [
+        "Corrugated Boxes"
+      ],
+      "products_offered": [
+        "die-cut mailer boxes",
+        "5-ply export cartons"
+      ],
+      "industries_served": [
+        "Engineering",
+        "Footwear",
+        "Handicrafts"
+      ],
+      "min_order_qty": 9600,
+      "unit": "pieces",
+      "certifications": [
+        "FSC",
+        "ISO 9001"
+      ],
+      "price_band": "mid",
+      "summary": "Delhi-based supplier of die-cut mailer boxes and 5-ply export cartons."
+    }
+  },
+  {
+    "id": "S-006",
+    "raw_text": "Prime Printers LLP (Bhopal) - hum self-adhesive labels and shrink sleeves banate hain. Food & Beverage, Pharmaceuticals and E-commerce companies ko supply karte hain, Central India delivery. MOQ 9,000 pieces. FSC and ISO 9001 certified.",
+    "_answer_key": {
+      "company_name": "Prime Printers LLP",
+      "city": "Bhopal",
+      "region": "Central",
+      "regions_served": [
+        "Central"
+      ],
+      "categories_offered": [
+        "Labels & Printing"
+      ],
+      "products_offered": [
+        "self-adhesive labels",
+        "shrink sleeves"
+      ],
+      "industries_served": [
+        "Food & Beverage",
+        "Pharmaceuticals",
+        "E-commerce"
+      ],
+      "min_order_qty": 9000,
+      "unit": "pieces",
+      "certifications": [
+        "FSC",
+        "ISO 9001"
+      ],
+      "price_band": "budget",
+      "summary": "Bhopal-based supplier of self-adhesive labels and shrink sleeves."
+    }
+  },
+  {
+    "id": "S-007",
+    "raw_text": "hitesh, indore. We manufacture and supply pharmasutical. We serve pharmacueticals clients across India. MOQ 100 pieces. Certified: BIS. need delivery within 2 days",
+    "source": "form",
+    "added_at": "2026-12-14T10:27:54.169Z",
+    "fields": {
+      "company": "hitesh ",
+      "city": "indore ",
+      "unitB": "pieces",
+      "offers": "pharmasutical",
+      "industries": "pharmacueticals ",
+      "region": [
+        "Pan-India"
+      ],
+      "moq": "100",
+      "unitS": "pieces",
+      "cert": [
+        "BIS"
+      ],
+      "notes": "need delivery within 2 days "
+    }
+  }
+]

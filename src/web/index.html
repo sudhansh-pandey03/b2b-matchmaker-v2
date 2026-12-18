@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B Matchmaker</title>
+<style>
+  :root {
+    --bg:#f5f6f8; --card:#ffffff; --card2:#fafbfc; --ink:#14161a; --muted:#646b76; --line:#e3e6eb;
+    --accent:#3b5bdb; --accent-ink:#ffffff; --accent-soft:#eef2ff; --warn:#b4540a; --warn-soft:#fff4e6;
+    --good:#1f7a4d; --good-soft:#e6f6ee; --shadow:0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+    --radius:12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f1115; --card:#171a20; --card2:#1c2027; --ink:#e9ebef; --muted:#959ca8; --line:#2a2f38;
+      --accent:#7c95ff; --accent-ink:#0f1115; --accent-soft:#1e2540; --warn:#f0a04b; --warn-soft:#2e2114;
+      --good:#5cc98f; --good-soft:#142a1f; --shadow:none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body { margin:0; font:15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  a { color:var(--accent); }
+
+  /* header */
+  header { position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--card) 85%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  header .in { max-width:1200px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .logo { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg, var(--accent), #8e5bdb); display:grid; place-items:center; color:#fff; font-weight:700; font-size:15px; letter-spacing:-.02em; flex:none; }
+  header h1 { margin:0; font-size:18px; letter-spacing:-.01em; }
+  header .tagline { color:var(--muted); font-size:13px; }
+  header .meta { margin-left:auto; color:var(--muted); font-size:12px; padding:4px 10px; border:1px solid var(--line); border-radius:99px; background:var(--card); font-family:ui-monospace, Consolas, monospace; }
+  main { max-width:1200px; margin:0 auto; padding:24px 24px 64px; }
+
+  /* stats */
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:24px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+  .stat::before { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:var(--accent); opacity:.7; }
+  .stat .v { font-size:26px; font-weight:650; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+  .stat .l { color:var(--muted); font-size:13px; }
+  .stat .bar { height:5px; border-radius:99px; background:var(--line); margin-top:8px; overflow:hidden; }
+  .stat .bar i { display:block; height:100%; background:var(--accent); border-radius:99px; }
+
+  /* tabs + search */
+  nav { display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap; align-items:center; }
+  nav .tabs { display:inline-flex; gap:2px; padding:3px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); }
+  nav button { font:inherit; font-size:14px; font-weight:500; padding:6px 14px; border-radius:7px; border:0; background:transparent; color:var(--muted); cursor:pointer; transition:background .15s, color .15s; }
+  nav button:hover { color:var(--ink); background:var(--card2); }
+  nav button.on { background:var(--accent); color:var(--accent-ink); }
+  .search { margin-left:auto; position:relative; }
+  .search svg { position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
+  input[type=search] { font:inherit; font-size:14px; padding:8px 12px 8px 32px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); width:280px; max-width:100%; box-shadow:var(--shadow); }
+  @media (max-width: 640px) { .search { margin-left:0; width:100%; } input[type=search] { width:100%; } }
+
+  /* cards + tables */
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); margin-bottom:16px; overflow:hidden; box-shadow:var(--shadow); }
+  .card h2 { margin:0; padding:14px 16px; font-size:16px; border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .card h2 .sub { color:var(--muted); font-weight:400; font-size:13px; }
+  .avatar { width:30px; height:30px; border-radius:8px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; font-size:12px; font-weight:700; flex:none; }
+  .card .desc { padding:10px 16px; color:var(--muted); font-size:13px; border-bottom:1px solid var(--line); background:var(--card2); display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; }
+  .card .desc b { color:var(--ink); font-weight:600; margin-right:4px; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:10px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; background:var(--card2); white-space:nowrap; }
+  tbody tr { transition:background .12s; }
+  tbody tr:hover { background:var(--card2); }
+  tr:last-child td { border-bottom:0; }
+  td.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td.reason { color:var(--muted); font-size:13px; max-width:520px; min-width:220px; }
+  .score { display:flex; align-items:center; gap:8px; font-weight:600; }
+  .score .track { width:48px; height:6px; border-radius:99px; background:var(--line); overflow:hidden; }
+  .score .track i { display:block; height:100%; border-radius:99px; background:var(--accent); }
+  .band { display:inline-block; padding:2px 9px; border-radius:99px; font-size:12px; font-weight:500; white-space:nowrap; border:1px solid var(--line); }
+  .band.high { background:var(--good); border-color:var(--good); color:#fff; }
+  .band.rec { background:var(--good-soft); border-color:transparent; color:var(--good); }
+  .band.review { background:var(--warn-soft); border-color:transparent; color:var(--warn); }
+  .tag { display:inline-block; padding:1px 8px; border-radius:6px; background:var(--accent-soft); color:var(--ink); font-size:12px; margin:1px 2px 1px 0; }
+  .pill { display:inline-block; padding:1px 9px; border-radius:99px; font-size:12px; font-weight:500; }
+  .pill.good { background:var(--good-soft); }
+  .pill.warn { background:var(--warn-soft); }
+  .sub { color:var(--muted); font-size:12px; }
+  .warn { color:var(--warn); }
+  .good { color:var(--good); }
+  .empty { padding:20px 16px; color:var(--muted); text-align:center; }
+  .err { background:var(--warn-soft); border:1px solid var(--warn); color:var(--warn); padding:16px; border-radius:var(--radius); }
+  .hidden { display:none !important; }
+
+  /* add-company panel */
+  .grid2 { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:16px; align-items:start; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns:1fr; } }
+  form .body, .panel .body { padding:16px; display:grid; gap:14px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width: 520px) { .row { grid-template-columns:1fr; } }
+  label { display:grid; gap:5px; font-size:13px; font-weight:600; }
+  label .hint { font-weight:400; color:var(--muted); font-size:12px; }
+  input[type=text], input[type=number], select, textarea {
+    font:inherit; font-weight:400; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--card2); color:var(--ink); width:100%; transition:border-color .15s, box-shadow .15s;
+  }
+  textarea { resize:vertical; min-height:70px; }
+  textarea#rawText { min-height:120px; font-size:14px; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  fieldset { border:1px solid var(--line); border-radius:10px; padding:8px 12px 10px; margin:0; }
+  legend { font-size:13px; font-weight:600; padding:0 4px; }
+  .checks { display:flex; flex-wrap:wrap; gap:6px 14px; }
+  .checks label { display:flex; gap:6px; align-items:center; font-weight:400; cursor:pointer; }
+  .checks input { accent-color:var(--accent); }
+  .seg { display:inline-flex; padding:3px; gap:2px; border:1px solid var(--line); border-radius:10px; background:var(--card2); justify-self:start; }
+  .seg button { font:inherit; font-weight:500; padding:6px 20px; border:0; border-radius:7px; background:transparent; color:var(--muted); cursor:pointer; }
+  .seg button.on { background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .btn { font:inherit; font-weight:600; padding:9px 16px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); cursor:pointer; transition:filter .15s, transform .05s; }
+  .btn:hover { filter:brightness(1.08); }
+  .btn:active { transform:translateY(1px); }
+  .btn.ghost { background:transparent; color:var(--accent); }
+  .btn.ghost:hover { background:var(--accent-soft); filter:none; }
+  .btn.small { padding:4px 10px; font-size:13px; font-weight:500; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .msg { font-size:13px; }
+  pre.log { margin:0; padding:12px 16px; max-height:340px; overflow:auto; font:12px/1.5 ui-monospace, Consolas, monospace; background:#0d1117; color:#c9d1d9; white-space:pre-wrap; border-top:1px solid var(--line); }
+  .added { padding:12px 16px; border-bottom:1px solid var(--line); display:grid; gap:6px; }
+  .added:last-child { border-bottom:0; }
+  .added .top { display:flex; gap:8px; align-items:center; justify-content:space-between; }
+  .added .raw { color:var(--muted); font-size:13px; padding:8px 10px; background:var(--card2); border-radius:8px; border-left:3px solid var(--line); }
+  .kv { font-size:13px; display:grid; grid-template-columns:auto 1fr; gap:3px 12px; margin:0; }
+  .kv dt { color:var(--muted); }
+  .kv dd { margin:0; }
+  @media (max-width: 640px) { header .in, main { padding-left:16px; padding-right:16px; } header .meta { margin-left:0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <div class="logo" aria-hidden="true">BM</div>
+    <div>
+      <h1>B2B Matchmaker</h1>
+      <div class="tagline">Buyer–seller matching &amp; meeting schedules</div>
+    </div>
+    <span class="meta" id="meta">Loading…</span>
+  </div>
+</header>
+<main>
+  <div class="stats" id="stats"></div>
+  <nav>
+    <div class="tabs">
+      <button data-tab="sellers" class="on">Schedule by seller</button>
+      <button data-tab="buyers">Buyers</button>
+      <button data-tab="add">+ Add company</button>
+    </div>
+    <div class="search" id="searchWrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="q" placeholder="Search company, product, city…">
+    </div>
+  </nav>
+  <div id="view"></div>
+
+  <div id="addPanel" class="grid2 hidden">
+    <form class="card" id="form" autocomplete="off">
+      <h2>Add a company <span class="sub">Fill the fields, or write the signup text yourself (Hinglish is fine)</span></h2>
+      <div class="body">
+        <div class="seg" id="sideSeg">
+          <button type="button" data-side="buyer" class="on">Buyer</button>
+          <button type="button" data-side="seller">Seller</button>
+        </div>
+        <div class="row">
+          <label>Company name * <input type="text" name="company" required maxlength="120" placeholder="Om Pharma Pvt Ltd"></label>
+          <label>City * <input type="text" name="city" required maxlength="80" placeholder="Indore"></label>
+        </div>
+
+        <!-- buyer-only -->
+        <div data-for="buyer">
+          <label>Industry <input type="text" name="industry" list="industryList" maxlength="80" placeholder="Pharmaceuticals"></label>
+        </div>
+        <label data-for="buyer">Products needed * <span class="hint">One per line or comma-separated</span>
+          <textarea name="needs" placeholder="100ml PET bottles for cough syrup&#10;child-resistant caps"></textarea></label>
+        <div class="row" data-for="buyer">
+          <label>Monthly volume <input type="number" name="volume" min="0" step="any" placeholder="10000"></label>
+          <label>Unit <select name="unitB"></select></label>
+        </div>
+        <label data-for="buyer">Budget <select name="budget"><option value="">Not stated</option><option>budget</option><option>mid</option><option>premium</option></select></label>
+
+        <!-- seller-only -->
+        <label data-for="seller" class="hidden">Products offered * <span class="hint">One per line or comma-separated</span>
+          <textarea name="offers" placeholder="HDPE bottles&#10;plastic caps and closures"></textarea></label>
+        <div data-for="seller" class="hidden">
+          <label>Industries served <span class="hint">Comma-separated</span>
+            <input type="text" name="industries" maxlength="200" placeholder="Pharmaceuticals, Food & Beverage"></label>
+        </div>
+        <fieldset data-for="seller" class="hidden">
+          <legend>Regions served</legend>
+          <div class="checks" id="regionChecks"></div>
+        </fieldset>
+        <div class="row hidden" data-for="seller">
+          <label>Minimum order qty <input type="number" name="moq" min="0" step="any" placeholder="5000"></label>
+          <label>Unit <select name="unitS"></select></label>
+        </div>
+        <label data-for="seller" class="hidden">Price band <select name="price"><option value="">Not stated</option><option>budget</option><option>mid</option><option>premium</option></select></label>
+
+        <fieldset>
+          <legend id="certLegend">Certifications required</legend>
+          <div class="checks" id="certChecks"></div>
+        </fieldset>
+        <label>Anything else <textarea name="notes" maxlength="1000" placeholder="e.g. need delivery within 2 weeks"></textarea></label>
+
+        <label>Signup text sent to the pipeline
+          <span class="hint" id="rawHint">Built from the fields above. Edit it freely: once you edit it, the fields stop overwriting it.</span>
+          <textarea id="rawText" name="raw_text" maxlength="4000"></textarea></label>
+        <div class="actions">
+          <button class="btn" type="submit" id="saveBtn">Save company</button>
+          <button class="btn ghost" type="button" id="resetBtn">Clear form</button>
+          <span class="msg" id="formMsg"></span>
+        </div>
+      </div>
+    </form>
+
+    <div>
+      <div class="card panel">
+        <h2>Run the pipeline <span class="sub" id="runStatus"></span></h2>
+        <div class="body">
+          <div class="actions">
+            <button class="btn" id="runBtn" type="button">Run pipeline</button>
+            <span class="msg" id="runMsg">Extracts new companies with the LLM, then rescores and reschedules everyone.</span>
+          </div>
+        </div>
+        <pre class="log hidden" id="runLog"></pre>
+      </div>
+      <div class="card">
+        <h2>Added through the form <span class="sub" id="addedCount"></span></h2>
+        <div id="addedList"><div class="empty">Nothing yet.</div></div>
+      </div>
+    </div>
+  </div>
+  <datalist id="industryList"></datalist>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "—").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
+const tags = (arr) => (arr ?? []).map((t) => `<span class="tag">${esc(t)}</span>`).join("") || "—";
+let state = { tab: "sellers", q: "", schedule: null, profiles: null };
+
+async function getJson(url) {
+  const r = await fetch(url);
+  const body = await r.json();
+  if (!r.ok) throw new Error(body.error ?? r.statusText);
+  return body;
+}
+
+function matches(...fields) {
+  if (!state.q) return true;
+  return fields.flat().join(" ").toLowerCase().includes(state.q);
+}
+
+const BAND_CLASS = { "High priority": "high", Recommended: "rec", "Needs review": "review" };
+const band = (b) => (b ? `<span class="band ${BAND_CLASS[b] ?? ""}">${esc(b)}</span>` : "");
+const initials = (name) => String(name ?? "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+const scoreBar = (v) => {
+  const n = Math.max(0, Math.min(100, Number(v) || 0));
+  return `<div class="score"><span>${esc(v)}</span><span class="track"><i style="width:${n}%"></i></span></div>`;
+};
+
+function renderStats() {
+  const s = state.schedule.stats;
+  const buyers = Object.keys(state.profiles.buyers).length;
+  const sellers = Object.keys(state.profiles.sellers).length;
+  const noMeeting = s.buyers_by_meeting_count?.["0"] ?? 0;
+  const pct = s.target ? Math.round((s.meetings / s.target) * 100) : 0;
+  $("#stats").innerHTML = [
+    [`${s.meetings} / ${s.target}`, "meetings scheduled", pct],
+    [`${s.sellers_full} / ${sellers}`, "sellers with all meetings"],
+    [buyers, "buyers"],
+    [noMeeting, "buyers with no meeting"],
+    ...Object.entries(s.by_band ?? {}).map(([k, v]) => [v, `${k} meetings`]),
+  ].map(([v, l, bar]) => `<div class="stat"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div>${bar == null ? "" : `<div class="bar"><i style="width:${bar}%"></i></div>`}</div>`).join("");
+}
+
+function renderSellers() {
+  const { sellers, buyers } = state.profiles;
+  const short = Object.fromEntries((state.schedule.stats.sellers_short ?? []).map((x) => [x.id, x]));
+  const cards = Object.values(sellers).map((sel) => {
+    const meetings = state.schedule.meetings.filter((m) => m.seller_id === sel.id).sort((a, b) => a.slot.localeCompare(b.slot));
+    if (!matches(sel.company_name, sel.city, sel.products_offered, meetings.map((m) => [m.buyer, buyers[m.buyer_id]?.products_needed ?? []]))) return "";
+    const sh = short[sel.id];
+    const status = sh
+      ? `<span class="pill warn">${meetings.length} meetings · ${sh.pass_rules} buyers have a product match and pass the rules</span>`
+      : `<span class="pill good">${meetings.length} meetings</span>`;
+    const rows = meetings.map((m) => `<tr>
+        <td class="num">${esc(m.slot)}</td>
+        <td><b>${esc(m.buyer)}</b><br><span class="sub">${esc(m.buyer_id)} · ${esc(buyers[m.buyer_id]?.city)}</span></td>
+        <td>${esc(m.products ?? (buyers[m.buyer_id]?.products_needed ?? []).join("; "))}</td>
+        <td class="num">${scoreBar(m.final_score)}<span class="sub">AI ${m.ai_score == null ? "—" : esc(m.ai_score)}</span></td>
+        <td>${band(m.band)}</td>
+        <td class="reason">${esc(m.reason ?? "")}</td></tr>`).join("");
+    return `<div class="card">
+      <h2><span class="avatar">${esc(initials(sel.company_name))}</span>${esc(sel.company_name)} <span class="sub">${esc(sel.id)} · ${esc(sel.city)}, ${esc(sel.region)}</span> ${status}</h2>
+      <div class="desc"><span><b>Offers</b>${tags(sel.products_offered)}</span><span><b>Serves</b>${tags(sel.regions_served)}</span><span><b>MOQ</b>${esc(sel.min_order_qty)} ${esc(sel.unit ?? "")}</span></div>
+      ${meetings.length ? `<div class="scroll"><table><thead><tr><th>Slot</th><th>Buyer</th><th>Product match</th><th>Score /100</th><th>Band</th><th>AI's reason</th></tr></thead><tbody>${rows}</tbody></table></div>`
+                        : `<div class="empty">No meetings scheduled.</div>`}
+    </div>`;
+  }).join("");
+  return cards || `<div class="empty">Nothing matches “${esc(state.q)}”.</div>`;
+}
+
+function renderBuyers() {
+  const byBuyer = {};
+  for (const m of state.schedule.meetings) (byBuyer[m.buyer_id] ??= []).push(m);
+  const rows = Object.values(state.profiles.buyers)
+    .filter((b) => matches(b.company_name, b.city, b.region, b.industry, b.products_needed))
+    .sort((a, b) => (byBuyer[b.id]?.length ?? 0) - (byBuyer[a.id]?.length ?? 0) || a.id.localeCompare(b.id))
+    .map((b) => {
+      const ms = (byBuyer[b.id] ?? []).sort((x, y) => x.slot.localeCompare(y.slot));
+      return `<tr>
+        <td><b>${esc(b.company_name)}</b><br><span class="sub">${esc(b.id)}</span></td>
+        <td>${esc(b.city)}<br><span class="sub">${esc(b.region)}</span></td>
+        <td>${esc(b.industry)}</td>
+        <td>${esc((b.products_needed ?? []).join("; "))}</td>
+        <td class="num">${b.monthly_volume == null ? "—" : esc(b.monthly_volume.toLocaleString()) + " " + esc(b.unit ?? "")}</td>
+        <td>${ms.length ? ms.map((m) => `${esc(m.slot)} · ${esc(m.seller)} ${band(m.band)}`).join("<br>") : `<span class="warn">none</span>`}</td></tr>`;
+    }).join("");
+  return `<div class="card"><div class="scroll"><table>
+    <thead><tr><th>Buyer</th><th>City</th><th>Industry</th><th>Needs</th><th>Volume / month</th><th>Meetings</th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="6" class="empty">Nothing matches.</td></tr>`}</tbody></table></div></div>`;
+}
+
+function render() {
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === state.tab));
+  const adding = state.tab === "add";
+  $("#addPanel").classList.toggle("hidden", !adding);
+  $("#view").classList.toggle("hidden", adding);
+  $("#searchWrap").classList.toggle("hidden", adding);
+  if (adding) return;
+  if (!state.schedule || !state.profiles) {
+    $("#view").innerHTML = `<div class="err">No results yet: add companies and press “Run pipeline” in the “+ Add company” tab.</div>`;
+    return;
+  }
+  $("#view").innerHTML = state.tab === "sellers" ? renderSellers() : renderBuyers();
+}
+
+document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => { state.tab = b.dataset.tab; render(); }));
+$("#q").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
+
+// ---------------- Add company form ----------------
+const REGIONS = ["North", "South", "East", "West", "Central", "Pan-India"];
+const UNITS = ["pieces", "kg", "tonnes", "meters", "liters", "units"];
+const form = $("#form");
+let side = "buyer";
+let rawEdited = false;
+
+function fillOptions(taxonomy) {
+  for (const name of ["unitB", "unitS"]) {
+    form[name].innerHTML = `<option value="">—</option>` + UNITS.map((u) => `<option>${u}</option>`).join("");
+    form[name].value = "pieces";
+  }
+  $("#regionChecks").innerHTML = REGIONS.map((r) => `<label><input type="checkbox" name="region" value="${r}"> ${r}</label>`).join("");
+  const certs = taxonomy?.certifications?.length ? taxonomy.certifications : ["ISO 9001", "FSSAI", "BIS", "GMP"];
+  $("#certChecks").innerHTML = certs.map((c) => `<label><input type="checkbox" name="cert" value="${esc(c)}"> ${esc(c)}</label>`).join("");
+  $("#industryList").innerHTML = (taxonomy?.industries ?? []).map((i) => `<option value="${esc(i)}">`).join("");
+}
+
+const list = (text) => String(text ?? "").split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+const joinAnd = (arr) => arr.length <= 1 ? (arr[0] ?? "") : `${arr.slice(0, -1).join(", ")} and ${arr.at(-1)}`;
+const checked = (name) => [...form.querySelectorAll(`input[name=${name}]:checked`)].map((i) => i.value);
+const num = (v) => Number(v).toLocaleString("en-IN");
+
+/** Turn the fields into the kind of free-text signup the pipeline reads. */
+function composeText() {
+  const f = form;
+  const company = f.company.value.trim(), city = f.city.value.trim();
+  const certs = checked("cert");
+  const parts = [];
+  if (side === "buyer") {
+    parts.push(`${company || "[company]"}${city ? `, ${city}` : ""}.`);
+    if (f.industry.value.trim()) parts.push(`We are in the ${f.industry.value.trim()} industry.`);
+    const needs = list(f.needs.value);
+    if (needs.length) parts.push(`We need ${joinAnd(needs)}${f.volume.value ? `, about ${num(f.volume.value)} ${f.unitB.value || "units"} per month` : ""}.`);
+    if (certs.length) parts.push(`Supplier must have ${joinAnd(certs)} certification.`);
+    if (f.budget.value) parts.push(`Our budget is ${f.budget.value}.`);
+  } else {
+    parts.push(`${company || "[company]"}${city ? `, ${city}` : ""}.`);
+    const offers = list(f.offers.value);
+    if (offers.length) parts.push(`We manufacture and supply ${joinAnd(offers)}.`);
+    const inds = list(f.industries.value);
+    const regions = checked("region");
+    if (inds.length || regions.length) {
+      const where = regions.includes("Pan-India") ? "across India" : regions.length ? `in ${joinAnd(regions)} India` : "";
+      parts.push(`We serve ${inds.length ? `${joinAnd(inds)} clients` : "clients"}${where ? ` ${where}` : ""}.`);
+    }
+    if (f.moq.value) parts.push(`MOQ ${num(f.moq.value)} ${f.unitS.value || "units"}.`);
+    if (certs.length) parts.push(`Certified: ${joinAnd(certs)}.`);
+    if (f.price.value) parts.push(`Price band: ${f.price.value}.`);
+  }
+  if (f.notes.value.trim()) parts.push(f.notes.value.trim());
+  return parts.join(" ");
+}
+
+function syncRaw() {
+  if (!rawEdited) $("#rawText").value = composeText();
+}
+
+function setSide(next) {
+  side = next;
+  document.querySelectorAll("#sideSeg button").forEach((b) => b.classList.toggle("on", b.dataset.side === side));
+  form.querySelectorAll("[data-for]").forEach((el) => el.classList.toggle("hidden", el.dataset.for !== side));
+  $("#certLegend").textContent = side === "buyer" ? "Certifications required" : "Certifications held";
+  syncRaw();
+}
+
+function resetForm() {
+  form.reset();
+  form.unitB.value = form.unitS.value = "pieces";
+  rawEdited = false;
+  $("#rawHint").textContent = "Built from the fields above. Edit it freely: once you edit it, the fields stop overwriting it.";
+  syncRaw();
+}
+
+function showMsg(el, text, kind) {
+  el.textContent = text;
+  el.className = `msg ${kind ?? ""}`;
+}
+
+document.querySelectorAll("#sideSeg button").forEach((b) => b.addEventListener("click", () => setSide(b.dataset.side)));
+form.addEventListener("input", (e) => {
+  if (e.target.id === "rawText") {
+    rawEdited = true;
+    $("#rawHint").innerHTML = `Edited by you. <a href="#" id="rebuild">Rebuild from the fields</a>`;
+    return;
+  }
+  syncRaw();
+});
+form.addEventListener("change", syncRaw);
+$("#rawHint").addEventListener("click", (e) => {
+  if (e.target.id !== "rebuild") return;
+  e.preventDefault();
+  rawEdited = false;
+  $("#rawHint").textContent = "Built from the fields above. Edit it freely: once you edit it, the fields stop overwriting it.";
+  syncRaw();
+});
+$("#resetBtn").addEventListener("click", resetForm);
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const products = list(side === "buyer" ? form.needs.value : form.offers.value);
+  if (!rawEdited && products.length === 0) {
+    return showMsg($("#formMsg"), side === "buyer" ? "Add at least one product needed." : "Add at least one product offered.", "warn");
+  }
+  const raw_text = $("#rawText").value.trim();
+  const fields = Object.fromEntries([...new FormData(form)].filter(([k, v]) => k !== "raw_text" && v !== ""));
+  fields.cert = checked("cert");
+  fields.region = checked("region");
+  $("#saveBtn").disabled = true;
+  try {
+    const r = await fetch("/api/companies", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ side, raw_text, fields }),
+    });
+    const body = await r.json();
+    if (!r.ok) throw new Error(body.error);
+    showMsg($("#formMsg"), `Saved as ${body.id}. Press “Run pipeline” to match it.`, "good");
+    resetForm();
+    loadCompanies();
+  } catch (err) {
+    showMsg($("#formMsg"), err.message, "warn");
+  } finally {
+    $("#saveBtn").disabled = false;
+  }
+});
+
+// ---------------- Companies added through the form ----------------
+function profileSummary(c) {
+  const p = c.profile;
+  if (!p) return `<div class="sub warn">Not processed yet: run the pipeline.</div>`;
+  const rows = c.side === "buyer"
+    ? [["Region", p.region], ["Industry", p.industry], ["Categories", (p.categories_needed ?? []).join(", ")],
+       ["Needs", (p.products_needed ?? []).join("; ")], ["Volume", p.monthly_volume == null ? null : `${p.monthly_volume} ${p.unit ?? ""}`],
+       ["Certs", (p.required_certifications ?? []).join(", ")], ["Budget", p.budget_band]]
+    : [["Region", p.region], ["Serves", (p.regions_served ?? []).join(", ")], ["Categories", (p.categories_offered ?? []).join(", ")],
+       ["Offers", (p.products_offered ?? []).join("; ")], ["MOQ", p.min_order_qty == null ? null : `${p.min_order_qty} ${p.unit ?? ""}`],
+       ["Certs", (p.certifications ?? []).join(", ")], ["Price", p.price_band]];
+  const meetings = (state.schedule?.meetings ?? []).filter((m) => (c.side === "buyer" ? m.buyer_id : m.seller_id) === c.id);
+  const mt = meetings.length
+    ? meetings.map((m) => `${esc(m.slot)} · ${esc(c.side === "buyer" ? m.seller : m.buyer)} (${esc(m.final_score)}/100, ${esc(m.band)})`).join("<br>")
+    : `<span class="warn">none</span>`;
+  return `<dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v || "—")}</dd>`).join("")}<dt>Meetings</dt><dd>${mt}</dd></dl>`;
+}
+
+async function loadCompanies() {
+  const companies = await getJson("/api/companies");
+  $("#addedCount").textContent = companies.length ? `${companies.length}` : "";
+  $("#addedList").innerHTML = companies.length
+    ? companies.slice().reverse().map((c) => `<div class="added">
+        <div class="top"><b>${esc(c.id)} · ${esc(c.profile?.company_name ?? c.side)}</b>
+          <button class="btn ghost small" data-del="${esc(c.id)}" type="button">Delete</button></div>
+        <div class="raw">${esc(c.raw_text)}</div>
+        <div class="sub">What the LLM read:</div>
+        ${profileSummary(c)}
+      </div>`).join("")
+    : `<div class="empty">Nothing yet.</div>`;
+}
+
+$("#addedList").addEventListener("click", async (e) => {
+  const id = e.target.dataset?.del;
+  if (!id || !confirm(`Delete ${id}? Its profile is removed too; run the pipeline again to update the schedule.`)) return;
+  const r = await fetch(`/api/companies/${encodeURIComponent(id)}`, { method: "DELETE" });
+  const body = await r.json();
+  if (!r.ok) return alert(body.error);
+  loadCompanies();
+});
+
+// ---------------- Pipeline runs ----------------
+let polling = null;
+
+function showRun(run) {
+  const log = $("#runLog");
+  if (run.log) {
+    log.classList.remove("hidden");
+    const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 20;
+    log.textContent = run.log;
+    if (atBottom) log.scrollTop = log.scrollHeight;
+  }
+  $("#runBtn").disabled = run.running;
+  $("#saveBtn").disabled = run.running;
+  if (run.running) {
+    $("#runStatus").textContent = "running…";
+    showMsg($("#runMsg"), "Working. LLM calls take a few seconds each.", "");
+  } else if (run.finishedAt) {
+    const ok = run.exitCode === 0;
+    $("#runStatus").innerHTML = ok ? `<span class="good">finished</span>` : `<span class="warn">failed (exit ${esc(run.exitCode)})</span>`;
+    showMsg($("#runMsg"), ok ? "Done. The schedule and buyer tabs now show the new results." : "Check the log below.", ok ? "good" : "warn");
+  }
+}
+
+async function pollRun() {
+  const run = await getJson("/api/run");
+  showRun(run);
+  if (!run.running) {
+    clearInterval(polling);
+    polling = null;
+    await loadResults();
+  }
+}
+
+$("#runBtn").addEventListener("click", async () => {
+  const r = await fetch("/api/run", { method: "POST" });
+  const body = await r.json();
+  if (!r.ok) return showMsg($("#runMsg"), body.error, "warn");
+  showRun(body);
+  polling ??= setInterval(pollRun, 1500);
+});
+
+// ---------------- Load everything ----------------
+async function getOrNull(url) {
+  try { return await getJson(url); } catch { return null; }
+}
+
+async function loadResults() {
+  const [schedule, profiles] = await Promise.all([getOrNull("/api/schedule"), getOrNull("/api/profiles")]);
+  Object.assign(state, { schedule, profiles });
+  if (schedule && profiles) renderStats();
+  render();
+  await loadCompanies();
+}
+
+(async () => {
+  try {
+    const info = await getJson("/api/info");
+    fillOptions(info.taxonomy);
+    setSide("buyer");
+    $("#meta").textContent = `${info.dataDir}/ · model ${info.model}`;
+    await loadResults();
+    const run = await getJson("/api/run");
+    showRun(run);
+    if (run.running) polling ??= setInterval(pollRun, 1500);
+  } catch (err) {
+    $("#meta").textContent = "";
+    $("#view").innerHTML = `<div class="err">${esc(err.message)}</div>`;
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,683 @@
+[
+  {
+    "id": "B-001",
+    "raw_text": "Hi, Arihant Foods Enterprises here from Nagpur. Hum Food & Beverage sector mein kaam karte hain. Humein bottles for cough syrup and jars for pickles and chutneys chahiye, roughly 45,500 pieces har mahine. Budget budget hai.",
+    "_answer_key": {
+      "company_name": "Arihant Foods Enterprises",
+      "city": "Nagpur",
+      "region": "Central",
+      "industry": "Food & Beverage",
+      "categories_needed": [
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "bottles for cough syrup",
+        "jars for pickles and chutneys"
+      ],
+      "monthly_volume": 45500,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "budget",
+      "summary": "Food & Beverage buyer in Nagpur needing bottles for cough syrup and jars for pickles and chutneys."
+    }
+  },
+  {
+    "id": "B-002",
+    "raw_text": "Hi, Om Engineers Industries here from Jaipur. Hum Engineering sector mein kaam karte hain. Humein heavy-duty cartons for machine parts, printed boxes for shoe packaging and bottles for cough syrup chahiye, roughly 17,300 pieces har mahine. Budget budget hai.",
+    "_answer_key": {
+      "company_name": "Om Engineers Industries",
+      "city": "Jaipur",
+      "region": "North",
+      "industry": "Engineering",
+      "categories_needed": [
+        "Corrugated Boxes",
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "heavy-duty cartons for machine parts",
+        "printed boxes for shoe packaging",
+        "bottles for cough syrup"
+      ],
+      "monthly_volume": 17300,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "budget",
+      "summary": "Engineering buyer in Jaipur needing heavy-duty cartons for machine parts, printed boxes for shoe packaging and bottles for cough syrup."
+    }
+  },
+  {
+    "id": "B-003",
+    "raw_text": "We are Swastik Retail Online & Co., a e-commerce company based in Ahmedabad. Looking for a reliable supplier of printed cartons for medicine strips. Approx requirement 19,600 pieces per month. Our budget is premium.",
+    "_answer_key": {
+      "company_name": "Swastik Retail Online & Co.",
+      "city": "Ahmedabad",
+      "region": "West",
+      "industry": "E-commerce",
+      "categories_needed": [
+        "Labels & Printing"
+      ],
+      "products_needed": [
+        "printed cartons for medicine strips"
+      ],
+      "monthly_volume": 19600,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "premium",
+      "summary": "E-commerce buyer in Ahmedabad needing printed cartons for medicine strips."
+    }
+  },
+  {
+    "id": "B-004",
+    "raw_text": "Hi, Swastik Foods Pvt Ltd here from Indore. Hum Food & Beverage sector mein kaam karte hain. Humein flip-top caps for shampoo bottles and stand-up pouches for namkeen chahiye, roughly 44,000 pieces har mahine. Budget budget hai.",
+    "_answer_key": {
+      "company_name": "Swastik Foods Pvt Ltd",
+      "city": "Indore",
+      "region": "Central",
+      "industry": "Food & Beverage",
+      "categories_needed": [
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "flip-top caps for shampoo bottles",
+        "stand-up pouches for namkeen"
+      ],
+      "monthly_volume": 44000,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "budget",
+      "summary": "Food & Beverage buyer in Indore needing flip-top caps for shampoo bottles and stand-up pouches for namkeen."
+    }
+  },
+  {
+    "id": "B-005",
+    "raw_text": "Hi, Eastern Retail Online Industries here from Nagpur. Hum E-commerce sector mein kaam karte hain. Humein export-grade boxes for handicrafts chahiye, roughly 16,200 pieces har mahine. Budget premium hai.",
+    "_answer_key": {
+      "company_name": "Eastern Retail Online Industries",
+      "city": "Nagpur",
+      "region": "Central",
+      "industry": "E-commerce",
+      "categories_needed": [
+        "Corrugated Boxes"
+      ],
+      "products_needed": [
+        "export-grade boxes for handicrafts"
+      ],
+      "monthly_volume": 16200,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "premium",
+      "summary": "E-commerce buyer in Nagpur needing export-grade boxes for handicrafts."
+    }
+  },
+  {
+    "id": "B-006",
+    "raw_text": "We are Kaveri Foods Industries, a food & beverage company based in Bhubaneswar. Looking for a reliable supplier of sticker labels for honey jars. Approx requirement 39,800 pieces per month. Our budget is premium.",
+    "_answer_key": {
+      "company_name": "Kaveri Foods Industries",
+      "city": "Bhubaneswar",
+      "region": "East",
+      "industry": "Food & Beverage",
+      "categories_needed": [
+        "Labels & Printing"
+      ],
+      "products_needed": [
+        "sticker labels for honey jars"
+      ],
+      "monthly_volume": 39800,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "premium",
+      "summary": "Food & Beverage buyer in Bhubaneswar needing sticker labels for honey jars."
+    }
+  },
+  {
+    "id": "B-007",
+    "raw_text": "Kaveri Foods Enterprises (Vadodara) - Food & Beverage. Requirement: stand-up pouches for namkeen, around 39,200 pieces monthly. Looking for top quality, price is secondary.",
+    "_answer_key": {
+      "company_name": "Kaveri Foods Enterprises",
+      "city": "Vadodara",
+      "region": "West",
+      "industry": "Food & Beverage",
+      "categories_needed": [
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "stand-up pouches for namkeen"
+      ],
+      "monthly_volume": 39200,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "premium",
+      "summary": "Food & Beverage buyer in Vadodara needing stand-up pouches for namkeen."
+    }
+  },
+  {
+    "id": "B-008",
+    "raw_text": "Vertex Footwear Enterprises (Bhubaneswar) - Footwear. Requirement: heavy-duty cartons for machine parts, printed boxes for shoe packaging and bottles for cough syrup, around 16,000 pieces monthly. Looking for good quality at fair prices.",
+    "_answer_key": {
+      "company_name": "Vertex Footwear Enterprises",
+      "city": "Bhubaneswar",
+      "region": "East",
+      "industry": "Footwear",
+      "categories_needed": [
+        "Corrugated Boxes",
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "heavy-duty cartons for machine parts",
+        "printed boxes for shoe packaging",
+        "bottles for cough syrup"
+      ],
+      "monthly_volume": 16000,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "mid",
+      "summary": "Footwear buyer in Bhubaneswar needing heavy-duty cartons for machine parts, printed boxes for shoe packaging and bottles for cough syrup."
+    }
+  },
+  {
+    "id": "B-009",
+    "raw_text": "Sai Consumer Products Enterprises (Surat) - FMCG. Requirement: printed cartons for medicine strips, around 67,500 pieces monthly. Looking for the most competitive pricing.",
+    "_answer_key": {
+      "company_name": "Sai Consumer Products Enterprises",
+      "city": "Surat",
+      "region": "West",
+      "industry": "FMCG",
+      "categories_needed": [
+        "Labels & Printing"
+      ],
+      "products_needed": [
+        "printed cartons for medicine strips"
+      ],
+      "monthly_volume": 67500,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "budget",
+      "summary": "FMCG buyer in Surat needing printed cartons for medicine strips."
+    }
+  },
+  {
+    "id": "B-010",
+    "raw_text": "Hi, Kaveri Pharma LLP here from Chennai. Hum Pharmaceuticals sector mein kaam karte hain. Humein jars for pickles and chutneys and shipping cartons for e-commerce orders chahiye, roughly 28,700 pieces har mahine. BIS certified supplier hi chahiye. Budget premium hai.",
+    "_answer_key": {
+      "company_name": "Kaveri Pharma LLP",
+      "city": "Chennai",
+      "region": "South",
+      "industry": "Pharmaceuticals",
+      "categories_needed": [
+        "Plastic Packaging",
+        "Corrugated Boxes"
+      ],
+      "products_needed": [
+        "jars for pickles and chutneys",
+        "shipping cartons for e-commerce orders"
+      ],
+      "monthly_volume": 28700,
+      "unit": "pieces",
+      "required_certifications": [
+        "BIS"
+      ],
+      "budget_band": "premium",
+      "summary": "Pharmaceuticals buyer in Chennai needing jars for pickles and chutneys and shipping cartons for e-commerce orders."
+    }
+  },
+  {
+    "id": "B-011",
+    "raw_text": "Hi, Unity Crafts & Co. here from Raipur. Hum Handicrafts sector mein kaam karte hain. Humein heavy-duty cartons for machine parts chahiye, roughly 26,300 pieces har mahine. Budget premium hai.",
+    "_answer_key": {
+      "company_name": "Unity Crafts & Co.",
+      "city": "Raipur",
+      "region": "Central",
+      "industry": "Handicrafts",
+      "categories_needed": [
+        "Corrugated Boxes"
+      ],
+      "products_needed": [
+        "heavy-duty cartons for machine parts"
+      ],
+      "monthly_volume": 26300,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "premium",
+      "summary": "Handicrafts buyer in Raipur needing heavy-duty cartons for machine parts."
+    }
+  },
+  {
+    "id": "B-012",
+    "raw_text": "We are Ganga Consumer Products Pvt Ltd, a fmcg company based in Chennai. Looking for a reliable supplier of sticker labels for honey jars. Approx requirement 69,200 pieces per month. Our budget is budget.",
+    "_answer_key": {
+      "company_name": "Ganga Consumer Products Pvt Ltd",
+      "city": "Chennai",
+      "region": "South",
+      "industry": "FMCG",
+      "categories_needed": [
+        "Labels & Printing"
+      ],
+      "products_needed": [
+        "sticker labels for honey jars"
+      ],
+      "monthly_volume": 69200,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "budget",
+      "summary": "FMCG buyer in Chennai needing sticker labels for honey jars."
+    }
+  },
+  {
+    "id": "B-013",
+    "raw_text": "Arihant Consumer Products Industries (Raipur) - FMCG. Requirement: flip-top caps for shampoo bottles, around 43,800 pieces monthly. Looking for top quality, price is secondary.",
+    "_answer_key": {
+      "company_name": "Arihant Consumer Products Industries",
+      "city": "Raipur",
+      "region": "Central",
+      "industry": "FMCG",
+      "categories_needed": [
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "flip-top caps for shampoo bottles"
+      ],
+      "monthly_volume": 43800,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "premium",
+      "summary": "FMCG buyer in Raipur needing flip-top caps for shampoo bottles."
+    }
+  },
+  {
+    "id": "B-014",
+    "raw_text": "Procurement enquiry from Prime Crafts Pvt Ltd, Ahmedabad. Sector: Handicrafts. We need shipping cartons for e-commerce orders and export-grade boxes for handicrafts on a recurring basis (23,000 pieces/month). Compliance: FSC.",
+    "_answer_key": {
+      "company_name": "Prime Crafts Pvt Ltd",
+      "city": "Ahmedabad",
+      "region": "West",
+      "industry": "Handicrafts",
+      "categories_needed": [
+        "Corrugated Boxes"
+      ],
+      "products_needed": [
+        "shipping cartons for e-commerce orders",
+        "export-grade boxes for handicrafts"
+      ],
+      "monthly_volume": 23000,
+      "unit": "pieces",
+      "required_certifications": [
+        "FSC"
+      ],
+      "budget_band": "budget",
+      "summary": "Handicrafts buyer in Ahmedabad needing shipping cartons for e-commerce orders and export-grade boxes for handicrafts."
+    }
+  },
+  {
+    "id": "B-015",
+    "raw_text": "Procurement enquiry from Krishna Retail Online Industries, Lucknow. Sector: E-commerce. We need barcode stickers for warehouse inventory and shrink sleeves for juice bottles on a recurring basis (1,93,400 pieces/month).",
+    "_answer_key": {
+      "company_name": "Krishna Retail Online Industries",
+      "city": "Lucknow",
+      "region": "North",
+      "industry": "E-commerce",
+      "categories_needed": [
+        "Labels & Printing"
+      ],
+      "products_needed": [
+        "barcode stickers for warehouse inventory",
+        "shrink sleeves for juice bottles"
+      ],
+      "monthly_volume": 193400,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "mid",
+      "summary": "E-commerce buyer in Lucknow needing barcode stickers for warehouse inventory and shrink sleeves for juice bottles."
+    }
+  },
+  {
+    "id": "B-016",
+    "raw_text": "Procurement enquiry from Kaveri Pharma & Co., Delhi. Sector: Pharmaceuticals. We need 5-litre cans for lubricant oil and jars for pickles and chutneys on a recurring basis (19,200 pieces/month).",
+    "_answer_key": {
+      "company_name": "Kaveri Pharma & Co.",
+      "city": "Delhi",
+      "region": "North",
+      "industry": "Pharmaceuticals",
+      "categories_needed": [
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "5-litre cans for lubricant oil",
+        "jars for pickles and chutneys"
+      ],
+      "monthly_volume": 19200,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "mid",
+      "summary": "Pharmaceuticals buyer in Delhi needing 5-litre cans for lubricant oil and jars for pickles and chutneys."
+    }
+  },
+  {
+    "id": "B-017",
+    "raw_text": "Procurement enquiry from Mahalaxmi Footwear & Co., Raipur. Sector: Footwear. We need shipping cartons for e-commerce orders on a recurring basis (28,400 pieces/month).",
+    "_answer_key": {
+      "company_name": "Mahalaxmi Footwear & Co.",
+      "city": "Raipur",
+      "region": "Central",
+      "industry": "Footwear",
+      "categories_needed": [
+        "Corrugated Boxes"
+      ],
+      "products_needed": [
+        "shipping cartons for e-commerce orders"
+      ],
+      "monthly_volume": 28400,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "mid",
+      "summary": "Footwear buyer in Raipur needing shipping cartons for e-commerce orders."
+    }
+  },
+  {
+    "id": "B-018",
+    "raw_text": "We are Pearl Pharma Enterprises, a pharmaceuticals company based in Patna. Looking for a reliable supplier of printed cartons for medicine strips. Approx requirement 1,08,900 pieces per month. Our budget is mid-range.",
+    "_answer_key": {
+      "company_name": "Pearl Pharma Enterprises",
+      "city": "Patna",
+      "region": "East",
+      "industry": "Pharmaceuticals",
+      "categories_needed": [
+        "Labels & Printing"
+      ],
+      "products_needed": [
+        "printed cartons for medicine strips"
+      ],
+      "monthly_volume": 108900,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "mid",
+      "summary": "Pharmaceuticals buyer in Patna needing printed cartons for medicine strips."
+    }
+  },
+  {
+    "id": "B-019",
+    "raw_text": "Hi, Arihant Auto & Co. here from Chennai. Hum Automotive sector mein kaam karte hain. Humein bottles for cough syrup chahiye, roughly 34,000 pieces har mahine. Budget budget hai.",
+    "_answer_key": {
+      "company_name": "Arihant Auto & Co.",
+      "city": "Chennai",
+      "region": "South",
+      "industry": "Automotive",
+      "categories_needed": [
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "bottles for cough syrup"
+      ],
+      "monthly_volume": 34000,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "budget",
+      "summary": "Automotive buyer in Chennai needing bottles for cough syrup."
+    }
+  },
+  {
+    "id": "B-020",
+    "raw_text": "We are Nova Crafts Enterprises, a handicrafts company based in Patna. Looking for a reliable supplier of heavy-duty cartons for machine parts. Approx requirement 7,800 pieces per month. Our budget is premium.",
+    "_answer_key": {
+      "company_name": "Nova Crafts Enterprises",
+      "city": "Patna",
+      "region": "East",
+      "industry": "Handicrafts",
+      "categories_needed": [
+        "Corrugated Boxes"
+      ],
+      "products_needed": [
+        "heavy-duty cartons for machine parts"
+      ],
+      "monthly_volume": 7800,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "premium",
+      "summary": "Handicrafts buyer in Patna needing heavy-duty cartons for machine parts."
+    }
+  },
+  {
+    "id": "B-021",
+    "raw_text": "Procurement enquiry from Zenith Retail Online Pvt Ltd, Rajkot. Sector: E-commerce. We need sticker labels for honey jars and 5-litre cans for lubricant oil on a recurring basis (1,45,500 pieces/month).",
+    "_answer_key": {
+      "company_name": "Zenith Retail Online Pvt Ltd",
+      "city": "Rajkot",
+      "region": "West",
+      "industry": "E-commerce",
+      "categories_needed": [
+        "Labels & Printing",
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "sticker labels for honey jars",
+        "5-litre cans for lubricant oil"
+      ],
+      "monthly_volume": 145500,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "mid",
+      "summary": "E-commerce buyer in Rajkot needing sticker labels for honey jars and 5-litre cans for lubricant oil."
+    }
+  },
+  {
+    "id": "B-022",
+    "raw_text": "Royal Auto Enterprises (Delhi) - Automotive. Requirement: flip-top caps for shampoo bottles and stand-up pouches for namkeen, around 22,500 pieces monthly. Looking for the most competitive pricing.",
+    "_answer_key": {
+      "company_name": "Royal Auto Enterprises",
+      "city": "Delhi",
+      "region": "North",
+      "industry": "Automotive",
+      "categories_needed": [
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "flip-top caps for shampoo bottles",
+        "stand-up pouches for namkeen"
+      ],
+      "monthly_volume": 22500,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "budget",
+      "summary": "Automotive buyer in Delhi needing flip-top caps for shampoo bottles and stand-up pouches for namkeen."
+    }
+  },
+  {
+    "id": "B-023",
+    "raw_text": "Procurement enquiry from Pioneer Engineers LLP, Bengaluru. Sector: Engineering. We need shipping cartons for e-commerce orders and export-grade boxes for handicrafts on a recurring basis (47,700 pieces/month). Compliance: FSC.",
+    "_answer_key": {
+      "company_name": "Pioneer Engineers LLP",
+      "city": "Bengaluru",
+      "region": "South",
+      "industry": "Engineering",
+      "categories_needed": [
+        "Corrugated Boxes"
+      ],
+      "products_needed": [
+        "shipping cartons for e-commerce orders",
+        "export-grade boxes for handicrafts"
+      ],
+      "monthly_volume": 47700,
+      "unit": "pieces",
+      "required_certifications": [
+        "FSC"
+      ],
+      "budget_band": "mid",
+      "summary": "Engineering buyer in Bengaluru needing shipping cartons for e-commerce orders and export-grade boxes for handicrafts."
+    }
+  },
+  {
+    "id": "B-024",
+    "raw_text": "Hi, Om Foods LLP here from Patna. Hum Food & Beverage sector mein kaam karte hain. Humein shrink sleeves for juice bottles chahiye, roughly 1,91,700 pieces har mahine. Budget budget hai.",
+    "_answer_key": {
+      "company_name": "Om Foods LLP",
+      "city": "Patna",
+      "region": "East",
+      "industry": "Food & Beverage",
+      "categories_needed": [
+        "Labels & Printing"
+      ],
+      "products_needed": [
+        "shrink sleeves for juice bottles"
+      ],
+      "monthly_volume": 191700,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "budget",
+      "summary": "Food & Beverage buyer in Patna needing shrink sleeves for juice bottles."
+    }
+  },
+  {
+    "id": "B-025",
+    "raw_text": "Hi, Orbit Foods Industries here from Bhopal. Hum Food & Beverage sector mein kaam karte hain. Humein bottles for cough syrup and jars for pickles and chutneys chahiye, roughly 15,100 pieces har mahine. Budget medium hai.",
+    "_answer_key": {
+      "company_name": "Orbit Foods Industries",
+      "city": "Bhopal",
+      "region": "Central",
+      "industry": "Food & Beverage",
+      "categories_needed": [
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "bottles for cough syrup",
+        "jars for pickles and chutneys"
+      ],
+      "monthly_volume": 15100,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "mid",
+      "summary": "Food & Beverage buyer in Bhopal needing bottles for cough syrup and jars for pickles and chutneys."
+    }
+  },
+  {
+    "id": "B-026",
+    "raw_text": "We are Pioneer Engineers & Co., a engineering company based in Pune. Looking for a reliable supplier of heavy-duty cartons for machine parts and barcode stickers for warehouse inventory. Approx requirement 34,000 pieces per month. Vendor must be ISO 9001 certified. Our budget is premium.",
+    "_answer_key": {
+      "company_name": "Pioneer Engineers & Co.",
+      "city": "Pune",
+      "region": "West",
+      "industry": "Engineering",
+      "categories_needed": [
+        "Corrugated Boxes",
+        "Labels & Printing"
+      ],
+      "products_needed": [
+        "heavy-duty cartons for machine parts",
+        "barcode stickers for warehouse inventory"
+      ],
+      "monthly_volume": 34000,
+      "unit": "pieces",
+      "required_certifications": [
+        "ISO 9001"
+      ],
+      "budget_band": "premium",
+      "summary": "Engineering buyer in Pune needing heavy-duty cartons for machine parts and barcode stickers for warehouse inventory."
+    }
+  },
+  {
+    "id": "B-027",
+    "raw_text": "Hi, Prime Retail Online LLP here from Hyderabad. Hum E-commerce sector mein kaam karte hain. Humein shrink sleeves for juice bottles chahiye, roughly 40,700 pieces har mahine. Budget premium hai.",
+    "_answer_key": {
+      "company_name": "Prime Retail Online LLP",
+      "city": "Hyderabad",
+      "region": "South",
+      "industry": "E-commerce",
+      "categories_needed": [
+        "Labels & Printing"
+      ],
+      "products_needed": [
+        "shrink sleeves for juice bottles"
+      ],
+      "monthly_volume": 40700,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "premium",
+      "summary": "E-commerce buyer in Hyderabad needing shrink sleeves for juice bottles."
+    }
+  },
+  {
+    "id": "B-028",
+    "raw_text": "Hi, Eastern Foods Pvt Ltd here from Ludhiana. Hum Food & Beverage sector mein kaam karte hain. Humein stand-up pouches for namkeen chahiye, roughly 50,500 pieces har mahine. Budget budget hai.",
+    "_answer_key": {
+      "company_name": "Eastern Foods Pvt Ltd",
+      "city": "Ludhiana",
+      "region": "North",
+      "industry": "Food & Beverage",
+      "categories_needed": [
+        "Plastic Packaging"
+      ],
+      "products_needed": [
+        "stand-up pouches for namkeen"
+      ],
+      "monthly_volume": 50500,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "budget",
+      "summary": "Food & Beverage buyer in Ludhiana needing stand-up pouches for namkeen."
+    }
+  },
+  {
+    "id": "B-029",
+    "raw_text": "We are Nova Footwear Pvt Ltd, a footwear company based in Coimbatore. Looking for a reliable supplier of shipping cartons for e-commerce orders. Approx requirement 48,400 pieces per month. Our budget is premium.",
+    "_answer_key": {
+      "company_name": "Nova Footwear Pvt Ltd",
+      "city": "Coimbatore",
+      "region": "South",
+      "industry": "Footwear",
+      "categories_needed": [
+        "Corrugated Boxes"
+      ],
+      "products_needed": [
+        "shipping cartons for e-commerce orders"
+      ],
+      "monthly_volume": 48400,
+      "unit": "pieces",
+      "required_certifications": [],
+      "budget_band": "premium",
+      "summary": "Footwear buyer in Coimbatore needing shipping cartons for e-commerce orders."
+    }
+  },
+  {
+    "id": "B-030",
+    "raw_text": "We are Royal Foods Pvt Ltd, a food & beverage company based in Kochi. Looking for a reliable supplier of sticker labels for honey jars. Approx requirement 1,32,900 pieces per month. Vendor must be FSC certified. Our budget is mid-range.",
+    "_answer_key": {
+      "company_name": "Royal Foods Pvt Ltd",
+      "city": "Kochi",
+      "region": "South",
+      "industry": "Food & Beverage",
+      "categories_needed": [
+        "Labels & Printing"
+      ],
+      "products_needed": [
+        "sticker labels for honey jars"
+      ],
+      "monthly_volume": 132900,
+      "unit": "pieces",
+      "required_certifications": [
+        "FSC"
+      ],
+      "budget_band": "mid",
+      "summary": "Food & Beverage buyer in Kochi needing sticker labels for honey jars."
+    }
+  },
+  {
+    "id": "B-031",
+    "raw_text": "sudhanshu farma limited, indore. We are in the Pharmaceuticals industry. We need paracitamol, about 100 pieces per month. Supplier must have BIS certification. Our budget is mid. need delivery within 2 days",
+    "source": "form",
+    "added_at": "2026-12-14T10:24:58.170Z",
+    "fields": {
+      "company": "sudhanshu farma limited ",
+      "city": "indore ",
+      "industry": "Pharmaceuticals",
+      "needs": "paracitamol",
+      "volume": "100",
+      "unitB": "pieces",
+      "budget": "mid",
+      "unitS": "pieces",
+      "cert": [
+        "BIS"
+      ],
+      "notes": "need delivery within 2 days ",
+      "region": []
+    }
+  }
+]
